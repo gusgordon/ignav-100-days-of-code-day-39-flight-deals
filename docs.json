@@ -1,0 +1,23 @@
+{
+  "name": "Flight Deal Finder",
+  "description": "Practice Days 39 and 40 in Python with sample fares. No key required.",
+  "theme": {
+    "primaryLight": "#1847CE",
+    "primaryDark": "#9CB6FF"
+  },
+  "sidebar": [
+    {
+      "group": "Offline practice",
+      "pages": [
+        {
+          "title": "Day 39 · Pick a week",
+          "href": "/"
+        },
+        {
+          "title": "Day 40 · Check an alert",
+          "href": "/alerts"
+        }
+      ]
+    }
+  ]
+}

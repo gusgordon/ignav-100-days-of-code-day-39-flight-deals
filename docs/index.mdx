@@ -1,0 +1,35 @@
+---
+title: "Day 39 · Which week would your flight finder choose?"
+description: "Test a Python flight search with three London to Paris sample fares, including an unpriced day and a leap day."
+---
+
+A seven-night trip to Paris can start on any of three days. Your script receives these **sample estimates** for one adult. Pick a departure before you run the test.
+
+| London departure | Return | Whole trip |
+| --- | --- | --- |
+| 28 February 2028 | 6 March | No quote |
+| 29 February 2028 | 7 March | £119.50 |
+| 1 March 2028 | 8 March | £145.00 |
+
+## Run the exercise
+
+Download the [Python starter](https://github.com/gusgordon/ignav-100-days-of-code-day-39-flight-deals) and open a terminal in the folder that contains `flight_search.py`. With a current Python 3 installation, run the two commands below. The first installs the HTTP library. The second replaces its network call with sample data. Leave your API key unset.
+
+```sh
+python -m pip install requests
+python -m unittest -v test_deals.FlightDeals.test_cheapest_week
+```
+
+Look for `OK`. The function picks **29 February**, returning on **7 March**. The first date has `price: null`, which becomes `None` in Python. Skip it before comparing amounts. Assigning zero would make the unavailable quote win.
+
+## Change the result
+
+In [test_deals.py](https://github.com/gusgordon/ignav-100-days-of-code-day-39-flight-deals/blob/main/test_deals.py), find `test_cheapest_week` and change the last amount in `calendar(None, 119.50, 145)` to `99`. Run the same test. The failure shows the new winner. Update both expected dates to **2028-03-01** and **2028-03-08**, then run it again. Leave the search window alone.
+
+The [calendar request](https://ignav.com/docs/cheapest-dates) in this test covers **31** possible departures from 28 February through 29 March inclusive. The sample response shows just the first three to keep the exercise small.
+
+## If every day is empty
+
+Run `python -m unittest -v` for all six checks. One test returns no fares and another simulates HTTP 401. Keep the [request error](https://ignav.com/docs/errors) visible so a missing or invalid key can never look like a quiet day.
+
+Continue with [Day 40](https://docs.page/gusgordon/ignav-100-days-of-code-day-39-flight-deals/alerts) or switch to the [live Python walkthrough](https://ignav.com/docs/100-days-of-code-flight-deals).
