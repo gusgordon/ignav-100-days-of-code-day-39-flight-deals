@@ -21,9 +21,32 @@ python -m unittest -v test_deals.FlightDeals.test_price_threshold
 
 The rule in `main.py` is strictly below. To practice an inclusive budget, change the comparison from `<` to `<=` on your local copy. Run the check again. Only the middle case should fail. Change its expected output from `""` to `alert` and rerun. The two outside cases still hold.
 
+## Preview the message without a key
+
+Save this as `preview.py` beside `main.py`. Run `python preview.py`. The sample replaces the HTTP call and keeps the same fare selection and price checks as the live script.
+
+```python
+from unittest.mock import patch
+
+from main import print_deals
+from test_deals import calendar
+
+rows = [{"iataCode": "PAR", "lowestPrice": 120}]
+
+with patch.dict("os.environ", IGNAV_API_KEY="offline"), patch("requests.post") as post:
+    post.return_value.json.return_value = calendar(None, 119.50, 145)
+    print_deals(rows)
+```
+
+```text
+LON to PAR, 2028-02-29 to 2028-03-07: estimated GBP 119.50 return
+```
+
+Try `119.50` as the target. The script should print nothing. Then try `120` twice. It prints the same line on both runs because this starter keeps no history between checks.
+
 ## Two checks before sending anything
 
 - **One row per destination.** The sample treats `PAR` and ` par ` as the same airport group and rejects the duplicate before making any requests. Keep subscribers in a separate list. Five destinations and 100 subscribers need five [calendar requests per check](https://ignav.com/pricing) when you reuse each result.
 - **One currency per budget.** A cheaper-looking number in euros cannot be compared directly with pounds. If you change the [market](https://ignav.com/docs/markets), update the currency check and your sheet targets together.
 
-The starter prints estimates. It never texts anyone. Before connecting a notifier, use an [exact return search](https://ignav.com/docs/round-trip) to check the flights and decide [when to send a repeat alert](https://ignav.com/docs/solutions/price-tracking-alerts).
+The starter prints estimates. It never texts anyone. Before connecting a notifier, use an [exact return search](https://ignav.com/docs/round-trip) to check the flights and decide [when to send a repeat alert](https://ignav.com/library/price-tracking-alerts).
