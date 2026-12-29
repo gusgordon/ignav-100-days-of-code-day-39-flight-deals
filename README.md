@@ -1,18 +1,22 @@
 # Flight Deal Finder · Days 39 and 40
 
-An independent Python starter for [100 Days of Code](https://ignav.com/library/100-days-of-code-flight-deals). Keep your spreadsheet and notifier. The [Amadeus Self-Service portal closed](https://ignav.com/library/amadeus-self-service-shutdown), so these scripts use Ignav for fare estimates.
+The [Amadeus Self-Service portal closed](https://ignav.com/library/amadeus-self-service-shutdown). If you’re working on the [Flight Deal Finder from 100 Days of Code](https://ignav.com/library/100-days-of-code-flight-deals), here’s how to use Ignav for the flight search and keep your spreadsheet and notification code.
+
+The example looks for a week in Paris. It checks 31 possible departure dates from London in one request and prints a deal if the cheapest round trip is under £120.
 
 ## Check your work offline
 
-Install `requests`, then run `python -m unittest -v` from this folder. The [practice guide](https://docs.page/gusgordon/ignav-100-days-of-code-day-39-flight-deals) walks through a leap-day trip and a missing price. If your script prints nothing, [preview the alert at three target fares](https://docs.page/gusgordon/ignav-100-days-of-code-day-39-flight-deals/alerts) before connecting a notifier. The tests substitute sample responses and use no API key or credits.
+Install `requests` and run `python -m unittest -v`. The tests use sample fares, so you can run them without an API key. The [Day 39 exercise](https://docs.page/gusgordon/ignav-100-days-of-code-day-39-flight-deals) covers a missing price and a leap day. If your code runs but you don’t see any alerts, [try these three budgets](https://docs.page/gusgordon/ignav-100-days-of-code-day-39-flight-deals/alerts).
 
 ## Run it
 
 1. In this folder, run `python -m pip install requests` in your Python 3 environment.
 2. [Get an Ignav key](https://ignav.com/signup). Set `IGNAV_API_KEY` in your terminal or IDE environment. Keep it out of source files, screenshots and commits.
-3. Run `python flight_search.py` for the cheapest week in Paris from London. It checks 31 departure dates starting a week from today. Days without a price are skipped. An empty calendar prints `No fares found`. HTTP errors stop the script.
-4. Run `python main.py` for a fresh search. It prints a message only if the estimated return fare is below £120. Change the target in `sheet_data` or replace the sample row with your own rows. Use one row per destination with an `iataCode` and a positive numeric `lowestPrice` in GBP.
+3. Run `python flight_search.py` to see the cheapest dates and estimated fare. The first possible departure is a week from today. The script skips dates without prices. If all 31 are missing, it prints `No fares found`.
+4. Run `python main.py` to check the price against your budget. This runs a new search. If the fare is £120 or more, you won’t see any output.
 
-Each live run makes one [calendar request](https://ignav.com/docs/cheapest-dates) per row. Check [usage costs](https://ignav.com/pricing) before adding routes. Search once per route, then pass the printed message to your notifier for all subscribers. The scripts send no notifications themselves. For a recurring check, [avoid repeat alerts](https://ignav.com/library/price-tracking-alerts) while a fare stays below target.
+To use your own sheet, replace `sheet_data` in `main.py`. Give each destination one row with an `iataCode` and a positive `lowestPrice` in GBP.
 
-For specific flights, [search the exact dates](https://ignav.com/docs/round-trip) with the same market. Prices can change.
+Each check makes one [calendar request](https://ignav.com/docs/cheapest-dates) per destination, even if 100 people want the same alert. [See pricing](https://ignav.com/pricing).
+
+When you find a deal, [look up the flights for those dates](https://ignav.com/docs/round-trip) and pass the result to your notifier. [Save the last alert](https://ignav.com/library/price-tracking-alerts) so you don’t send the same deal every day.
